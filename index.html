@@ -4,48 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oakwood Studios — Indie Game Portfolio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
+    rel="preload"
+    as="style"
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
-    rel="stylesheet"
+    onload="this.onload=null;this.rel='stylesheet'"
   />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            cream: {
-              DEFAULT: '#FAF7F2',
-              soft: '#F4EFE7',
-              line: '#E8E0D4',
-              pill: '#EFE8DD',
-            },
-            ink: {
-              DEFAULT: '#24201C',
-              muted: '#776F65',
-              subtle: '#A39A8F',
-            },
-            terra: {
-              DEFAULT: '#D9683F',
-              hover: '#C55A32',
-              soft: '#F7E7DF',
-            },
-          },
-          boxShadow: {
-            card: '0 2px 10px rgba(62, 46, 28, 0.06), 0 1px 2px rgba(62, 46, 28, 0.04)',
-            modal: '0 24px 60px rgba(36, 26, 16, 0.22), 0 4px 16px rgba(36, 26, 16, 0.08)',
-          },
-        },
-      },
-    };
-  </script>
+  <noscript>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    />
+  </noscript>
   <style>
     :root {
       --bg-cream: #faf7f2;
@@ -253,7 +226,7 @@
       height: 174px;
       border-radius: 5px 2px 2px 5px;
       transform-style: preserve-3d;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       box-shadow:
         0 10px 18px -6px rgba(42, 28, 12, 0.34),
         0 2px 4px rgba(42, 28, 12, 0.16);
@@ -346,7 +319,7 @@
         3px 0 0 0 #666360,
         0 8px 16px -6px rgba(42, 28, 12, 0.38);
       padding: 13px 11px 16px;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @media (max-width: 640px) {
@@ -464,7 +437,7 @@
       transform: translateY(16px) translateX(-50%);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
     }
     .toast-banner.show {
       transform: translateY(0) translateX(-50%);
@@ -509,7 +482,7 @@
 
         <!-- Primary Navigation -->
         <nav class="space-y-1" aria-label="Primary navigation">
-          <button type="button" data-nav="games" class="nav-trigger sidebar-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition-all">
+          <button type="button" data-nav="games" class="nav-trigger sidebar-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition-colors">
             <svg class="w-[17px] h-[17px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2.5" y="6" width="19" height="12" rx="4" />
               <path d="M7.5 12h3M9 10.5v3" />
@@ -519,7 +492,7 @@
             <span>My Games</span>
           </button>
 
-          <button type="button" data-nav="contact" class="nav-trigger sidebar-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition-all">
+          <button type="button" data-nav="contact" class="nav-trigger sidebar-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition-colors">
             <svg class="w-[17px] h-[17px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="5" width="18" height="14" rx="2.5" />
               <path d="m4 7 8 6 8-6" />
@@ -562,7 +535,7 @@
         <button
           type="button"
           id="latest-build-btn"
-          class="w-full py-2 px-3 rounded-xl bg-terra hover:bg-terra-hover active:scale-[0.98] text-white text-[12px] font-semibold flex items-center justify-center gap-1.5 transition-all shadow-sm"
+          class="w-full py-2 px-3 rounded-xl bg-terra hover:bg-terra-hover active:scale-[0.98] text-white text-[12px] font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-sm"
         >
           <span>Play / Download</span>
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
@@ -633,23 +606,23 @@
 
           <!-- Right Social Icons -->
           <div class="hidden lg:flex items-center gap-2 text-ink-muted">
-            <button type="button" data-social-id="itch" class="social-trigger p-2 rounded-lg hover:bg-cream-pill hover:text-ink transition" title="itch.io">
+            <button type="button" data-social-id="itch" class="social-trigger p-2 rounded-lg hover:bg-cream-pill hover:text-ink transition-colors" title="itch.io" aria-label="itch.io">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 9.5 6 4h12l2 5.5a3 3 0 0 1-5 2.2 3 3 0 0 1-6 0 3 3 0 0 1-5-2.2Z"/>
                 <path d="M5 12.5V20h14v-7.5"/>
               </svg>
             </button>
-            <button type="button" data-social-id="github" class="social-trigger p-2 rounded-lg hover:bg-cream-pill hover:text-ink transition" title="GitHub">
+            <button type="button" data-social-id="github" class="social-trigger p-2 rounded-lg hover:bg-cream-pill hover:text-ink transition-colors" title="GitHub" aria-label="GitHub">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.1-1.46-1.1-1.46-.9-.62.07-.6.07-.6 1 .07 1.52 1.03 1.52 1.03.89 1.52 2.34 1.08 2.9.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/>
               </svg>
             </button>
-            <button type="button" data-social-id="x" class="social-trigger p-2 rounded-lg hover:bg-cream-pill hover:text-ink transition" title="X / Twitter">
+            <button type="button" data-social-id="x" class="social-trigger p-2 rounded-lg hover:bg-cream-pill hover:text-ink transition-colors" title="X / Twitter" aria-label="X / Twitter">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M22 5.92c-.74.33-1.53.55-2.36.65a4.1 4.1 0 0 0 1.8-2.27 8.17 8.17 0 0 1-2.6 1 4.1 4.1 0 0 0-7 3.74 11.64 11.64 0 0 1-8.44-4.28 4.1 4.1 0 0 0 1.27 5.47 4.06 4.06 0 0 1-1.86-.51v.05a4.1 4.1 0 0 0 3.29 4.02 4.1 4.1 0 0 1-1.85.07 4.1 4.1 0 0 0 3.83 2.85A8.23 8.23 0 0 1 2 18.4 11.6 11.6 0 0 0 8.29 20.2c7.55 0 11.68-6.26 11.68-11.68l-.01-.53A8.3 8.3 0 0 0 22 5.92Z"/>
               </svg>
             </button>
-            <button type="button" data-nav="contact" class="nav-trigger relative ml-1 w-8 h-8 rounded-full bg-gradient-to-br from-[#6A8E62] to-[#3E5A38] border-2 border-white shadow-sm flex items-center justify-center text-white text-[11px] font-bold" title="Contact">
+            <button type="button" data-nav="contact" class="nav-trigger relative ml-1 w-8 h-8 rounded-full bg-gradient-to-br from-[#6A8E62] to-[#3E5A38] border-2 border-white shadow-sm flex items-center justify-center text-white text-[11px] font-bold" title="Contact" aria-label="Contact">
               <span id="studio-initials-badge">OS</span>
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white absolute -bottom-0.5 -right-0.5"></span>
             </button>
@@ -662,6 +635,7 @@
 
         <!-- MY GAMES (3D SHELF VIEW — DEFAULT) -->
         <section id="view-games" class="app-view space-y-10 sm:space-y-12">
+          <h1 class="sr-only">My Games — Oakwood Studios</h1>
           <!-- Shelves rendered dynamically by JS -->
           <div id="shelves-container" class="space-y-11 sm:space-y-12"></div>
 
@@ -673,7 +647,7 @@
                 <path d="m20 20-3.5-3.5" />
               </svg>
             </div>
-            <h3 class="font-display font-bold text-[16px] text-ink">No games match your search</h3>
+            <h2 class="font-display font-bold text-[16px] text-ink">No games match your search</h2>
             <p class="text-[13px] text-ink-muted mt-1">Try a different title, platform, or tag.</p>
             <button
               type="button"
@@ -696,7 +670,7 @@
                 <input type="hidden" name="access_key" value="YAHAN_KEY" />
                 <input type="hidden" name="subject" value="New message from Indie Game Portfolio" />
                 <!-- Honeypot spam protection -->
-                <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display: none;" />
+                <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none;" />
 
                 <div class="grid sm:grid-cols-2 gap-4">
                   <div>
@@ -898,21 +872,30 @@
   <!-- ============================================
        EXTERNAL PORTFOLIO DATA (Edit portfolio-data.js!)
   ============================================= -->
-  <script src="./portfolio-data.js"></script>
+  <script src="./portfolio-data.js" defer></script>
 
   <script>
-    const DATA = window.PORTFOLIO_DATA || {
+    let DATA = {
       isSampleData: true,
       sampleLabel: 'SAMPLE',
       studio: { name: 'OAKWOOD STUDIOS', tagline: '// Indie Game Dev', initials: 'OS' },
-      contact: { email: '', emailPlaceholder: 'Add email in portfolio-data.js', storefronts: '', responseTime: '', socials: [] },
+      contact: { email: '', emailPlaceholder: 'Email coming soon', storefronts: '', responseTime: '', socials: [] },
       shelves: [],
       latestBuild: null,
       games: [],
     };
-    const SHELVES = DATA.shelves || [];
-    const LATEST_BUILD = DATA.latestBuild;
-    const GAMES = DATA.games || [];
+    let SHELVES = [];
+    let LATEST_BUILD = null;
+    let GAMES = [];
+
+    function loadPortfolioData() {
+      if (window.PORTFOLIO_DATA) {
+        DATA = window.PORTFOLIO_DATA;
+      }
+      SHELVES = DATA.shelves || [];
+      LATEST_BUILD = DATA.latestBuild || null;
+      GAMES = DATA.games || [];
+    }
 
     // Returns true only for real http(s) links
     function hasLiveUrl(url) {
@@ -1887,6 +1870,8 @@
     }
 
     function init() {
+      loadPortfolioData();
+
       // Studio initials badge
       const initialsEl = $('#studio-initials-badge');
       if (initialsEl && DATA.studio?.initials) initialsEl.textContent = DATA.studio.initials;
@@ -2009,12 +1994,20 @@
         }
       });
 
-      // Initial render
+      // Initial render (keep synchronous startup task minimal)
       setView('games');
-      renderShelves();
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => renderShelves());
+      } else {
+        renderShelves();
+      }
     }
 
-    init();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
   </script>
 </body>
 </html>
