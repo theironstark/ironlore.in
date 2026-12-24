@@ -25,21 +25,27 @@ window.PORTFOLIO_DATA = {
     "responseTime": "Usually within 24–48 hours",
     "socials": [
       {
+        "id": "youtube",
+        "label": "YouTube",
+        "handle": "@IronLore_in",
+        "url": "https://www.youtube.com/@IronLore_in"
+      },
+      {
+        "id": "instagram",
+        "label": "Instagram",
+        "handle": "@ironlore.in",
+        "url": "https://www.instagram.com/ironlore.in/"
+      },
+      {
         "id": "itch",
         "label": "itch.io",
-        "handle": "Add your itch.io URL",
-        "url": ""
+        "handle": "ironlorein.itch.io",
+        "url": "https://ironlorein.itch.io/"
       },
       {
         "id": "github",
         "label": "GitHub",
         "handle": "Add your GitHub URL",
-        "url": ""
-      },
-      {
-        "id": "youtube",
-        "label": "YouTube",
-        "handle": "Add your YouTube URL",
         "url": ""
       },
       {
