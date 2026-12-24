@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oakwood Studios — Indie Game Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            cream: {
+              DEFAULT: '#FAF7F2',
+              soft: '#F4EFE7',
+              line: '#E8E0D4',
+              pill: '#EFE8DD',
+            },
+            ink: {
+              DEFAULT: '#24201C',
+              muted: '#776F65',
+              subtle: '#A39A8F',
+            },
+            terra: {
+              DEFAULT: '#D9683F',
+              hover: '#C55A32',
+              soft: '#F7E7DF',
+            },
+          },
+          boxShadow: {
+            card: '0 2px 10px rgba(62, 46, 28, 0.06), 0 1px 2px rgba(62, 46, 28, 0.04)',
+            modal: '0 24px 60px rgba(36, 26, 16, 0.22), 0 4px 16px rgba(36, 26, 16, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-cream: #faf7f2;
+      --wood-top-1: #ebd4b5;
+      --wood-top-2: #e0c19a;
+      --wood-top-3: #d2ae81;
+      --wood-front-1: #cfa97d;
+      --wood-front-2: #b98e60;
+      --wood-edge: #9d7448;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.72), transparent 52%),
+        radial-gradient(circle at 90% 100%, rgba(226, 210, 188, 0.24), transparent 50%);
+      color: #24201c;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d8cec0;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c5b8a7;
+    }
+
+    /* ============================================
+       3D WOODEN SHELF SYSTEM
+    ============================================ */
+    .shelf-stage {
+      position: relative;
+      padding-top: 8px;
+    }
+
+    .shelf-items-row {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 22px;
+      padding: 0 26px;
+      margin-bottom: -10px; /* Items rest firmly on the wood ledge */
+    }
+
+    @media (max-width: 640px) {
+      .shelf-items-row {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 14px;
+        padding: 14px 16px 0;
+        margin-bottom: -9px;
+        scrollbar-width: none;
+      }
+      .shelf-items-row::-webkit-scrollbar {
+        display: none;
+      }
+      .shelf-items-row > .game-item-btn {
+        flex-shrink: 0;
+      }
+    }
+
+    .shelf-ledge {
+      position: relative;
+      width: 100%;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* Perspective wooden top surface */
+    .shelf-top {
+      height: 20px;
+      margin: 0 2px;
+      clip-path: polygon(14px 0%, calc(100% - 14px) 0%, 100% 100%, 0% 100%);
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(130, 88, 44, 0.035) 0px,
+          rgba(130, 88, 44, 0.035) 2px,
+          transparent 2px,
+          transparent 14px
+        ),
+        repeating-linear-gradient(
+          180deg,
+          rgba(255, 245, 230, 0.14) 0px,
+          rgba(110, 74, 38, 0.06) 3px,
+          transparent 6px
+        ),
+        linear-gradient(180deg, var(--wood-top-1) 0%, var(--wood-top-2) 55%, var(--wood-top-3) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    /* Front lip of the wooden shelf */
+    .shelf-front {
+      position: relative;
+      height: 18px;
+      border-radius: 1px 1px 3px 3px;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(105, 68, 32, 0.09) 0px,
+          rgba(105, 68, 32, 0.09) 1px,
+          transparent 1px,
+          transparent 5px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 240, 220, 0.08) 0px,
+          rgba(255, 240, 220, 0.08) 38px,
+          rgba(120, 80, 38, 0.05) 38px,
+          rgba(120, 80, 38, 0.05) 92px
+        ),
+        linear-gradient(180deg, #dfbe95 0%, var(--wood-front-1) 18%, var(--wood-front-2) 92%, var(--wood-edge) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 246, 232, 0.6),
+        inset 0 -1px 0 rgba(88, 56, 26, 0.35),
+        0 8px 18px rgba(72, 48, 22, 0.16),
+        0 18px 28px -8px rgba(72, 48, 22, 0.13);
+    }
+
+    /* Side shadow vignette grounding the plank */
+    .shelf-shadow {
+      height: 12px;
+      margin: -2px 12px 0;
+      background: radial-gradient(
+        ellipse at 50% 0%,
+        rgba(70, 46, 22, 0.2) 0%,
+        rgba(70, 46, 22, 0.07) 48%,
+        transparent 78%
+      );
+      filter: blur(2px);
+    }
+
+    /* ============================================
+       TACTILE 3D GAME BOXES
+    ============================================ */
+    .game-item-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      perspective: 700px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .game-item-btn:hover,
+    .game-item-btn:focus-visible {
+      transform: translateY(-10px);
+      z-index: 20;
+    }
+
+    .game-item-btn:active {
+      transform: translateY(-5px) scale(0.985);
+    }
+
+    /* Contact shadow resting on the wooden shelf top */
+    .item-contact-shadow {
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      width: 92%;
+      height: 10px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(48, 30, 14, 0.42) 0%, rgba(48, 30, 14, 0.16) 52%, transparent 78%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+      pointer-events: none;
+    }
+
+    .game-item-btn:hover .item-contact-shadow,
+    .game-item-btn:focus-visible .item-contact-shadow {
+      transform: translateX(-50%) translateY(10px) scaleX(0.84) scaleY(1.2);
+      opacity: 0.55;
+    }
+
+    .game-box {
+      position: relative;
+      width: 132px;
+      height: 174px;
+      border-radius: 5px 2px 2px 5px;
+      transform-style: preserve-3d;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      box-shadow:
+        0 10px 18px -6px rgba(42, 28, 12, 0.34),
+        0 2px 4px rgba(42, 28, 12, 0.16);
+    }
+
+    @media (max-width: 640px) {
+      .game-box {
+        width: 96px;
+        height: 128px;
+      }
+    }
+
+    /* 3D Right side box spine thickness (flush with cover) */
+    .game-box::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: -7px;
+      width: 7px;
+      border-radius: 0 3px 3px 0;
+      background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.16) 0%, rgba(255, 255, 255, 0.18) 45%, rgba(0, 0, 0, 0.26) 100%);
+      background-color: var(--spine-color, #2f3b38);
+      transform: skewY(-10deg) translateY(0.5px);
+      transform-origin: left center;
+      pointer-events: none;
+    }
+
+    /* Glossy cover highlight sheen */
+    .game-box-face {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 5px 2px 2px 5px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .game-box-face::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        118deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.06) 24%,
+        transparent 45%,
+        rgba(0, 0, 0, 0.06) 100%
+      );
+      pointer-events: none;
+      z-index: 4;
+      transition: opacity 0.28s ease;
+    }
+
+    /* Subtle left crease groove like a physical box */
+    .game-box-face::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 7px;
+      width: 2px;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.12));
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .game-item-btn:hover .game-box,
+    .game-item-btn:focus-visible .game-box {
+      transform: rotateY(-7deg) rotateX(2deg) scale(1.025);
+      box-shadow:
+        8px 2px 0 -1px rgba(0, 0, 0, 0.18),
+        0 20px 26px -8px rgba(42, 28, 12, 0.34),
+        0 6px 12px rgba(42, 28, 12, 0.16);
+    }
+
+    /* ============================================
+       TACTILE RETRO GAME CARTRIDGES (Game Jams)
+    ============================================ */
+    .cartridge {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      border-radius: 7px 7px 4px 4px;
+      background:
+        linear-gradient(180deg, #a7a4a1 0%, #8f8c89 14%, #827f7c 88%, #6d6a67 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.25),
+        3px 0 0 0 #666360,
+        0 8px 16px -6px rgba(42, 28, 12, 0.38);
+      padding: 13px 11px 16px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+
+    @media (max-width: 640px) {
+      .cartridge {
+        width: 92px;
+        height: 92px;
+        padding: 10px 8px 12px;
+      }
+    }
+
+    /* Top grip notch & side ribs */
+    .cartridge::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 44%;
+      height: 5px;
+      transform: translateX(-50%);
+      border-radius: 0 0 3px 3px;
+      background: rgba(58, 55, 52, 0.42);
+    }
+
+    .cartridge::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 16%;
+      right: 16%;
+      height: 5px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.1));
+    }
+
+    .cartridge-ribs {
+      position: absolute;
+      top: 16px;
+      left: 3px;
+      right: 3px;
+      height: 36px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .cartridge-ribs span {
+      display: block;
+      width: 4px;
+      height: 100%;
+      background: repeating-linear-gradient(
+        180deg,
+        rgba(60, 58, 56, 0.34) 0px,
+        rgba(60, 58, 56, 0.34) 2px,
+        rgba(255, 255, 255, 0.18) 2px,
+        rgba(255, 255, 255, 0.18) 5px
+      );
+      border-radius: 1px;
+    }
+
+    .cartridge-label {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+
+    .game-item-btn:hover .cartridge,
+    .game-item-btn:focus-visible .cartridge {
+      transform: rotateY(-5deg) rotateX(3deg) scale(1.03);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.24),
+        4px 2px 0 0 #666360,
+        0 18px 24px -8px rgba(42, 28, 12, 0.36);
+    }
+
+    /* ============================================
+       MODAL & ANIMATIONS (Android WebView safe)
+    ============================================ */
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes modalPanelIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    #game-modal.open {
+      display: block;
+      animation: modalFadeIn 0.2s ease both;
+    }
+    #game-modal.open .modal-panel {
+      animation: modalPanelIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes shelfFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-shelf-in {
+      animation: shelfFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Toast */
+    .toast-banner {
+      transform: translateY(16px) translateX(-50%);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .toast-banner.show {
+      transform: translateY(0) translateX(-50%);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans text-ink selection:bg-terra/20 selection:text-ink">
+
+  <div class="flex min-h-screen flex-col md:flex-row">
+
+    <!-- ============================================
+         DESKTOP LEFT SIDEBAR
+    ============================================= -->
+    <aside class="hidden md:flex md:w-[238px] md:flex-col md:justify-between md:sticky md:top-0 md:h-screen shrink-0 bg-[#FCFBF8] border-r border-cream-line px-4 py-6 z-30">
+      <div>
+        <!-- Studio Brand -->
+        <button
+          type="button"
+          data-nav="games"
+          class="nav-trigger flex items-center gap-3 w-full text-left px-2 mb-8 group focus:outline-none"
+        >
+          <div class="w-10 h-10 rounded-xl bg-cream-soft border border-cream-line flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <!-- Acorn / Indie Studio SVG Emblem -->
+            <svg viewBox="0 0 32 32" class="w-6 h-6" fill="none" aria-hidden="true">
+              <path d="M16 4c1.2 0 2 1 2 2.4V8h-4V6.4C14 5 14.8 4 16 4Z" fill="#6B4A2E"/>
+              <path d="M8 12.2C8 9 11.6 7 16 7s8 2 8 5.2c0 1.2-.8 2-2 2H10c-1.2 0-2-.8-2-2Z" fill="#8C5F3B"/>
+              <path d="M10 14h12v2.4C22 22 18.8 25.5 16 27c-2.8-1.5-6-5-6-10.6V14Z" fill="#D49A5A"/>
+              <path d="M12.5 15.5c.2 3.8 1.5 6.8 3.5 8.5" stroke="#F4CFA0" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M22.5 11.5c2.2-1.8 4.4-2.1 5.6-1.4-1 2.2-2.6 4.2-5 4.8" fill="#5A8F56"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-display font-bold text-[13.5px] tracking-tight text-ink leading-tight truncate">
+              OAKWOOD STUDIOS
+            </div>
+            <div class="font-mono text-[9.5px] tracking-[0.08em] text-ink-subtle uppercase mt-0.5">
+              // Indie Game Dev
+            </div>
+          </div>
+        </button>
+
+        <!-- Primary Navigation -->
+        <nav class="space-y-1" aria-label="Primary navigation">
+          <button type="button" data-nav="games" class="nav-trigger sidebar-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition-all">
+            <svg class="w-[17px] h-[17px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="6" width="19" height="12" rx="4" />
+              <path d="M7.5 12h3M9 10.5v3" />
+              <circle cx="15.5" cy="11" r="1" fill="currentColor" stroke="none"/>
+              <circle cx="17.5" cy="13" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>My Games</span>
+          </button>
+
+          <button type="button" data-nav="contact" class="nav-trigger sidebar-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition-all">
+            <svg class="w-[17px] h-[17px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2.5" />
+              <path d="m4 7 8 6 8-6" />
+            </svg>
+            <span>Contact</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Pinned Latest Build Card -->
+      <div class="bg-white border border-cream-line rounded-2xl p-3.5 shadow-card">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-[11.5px] font-semibold text-ink">Latest Build</span>
+          <span class="inline-flex items-center gap-1 font-mono text-[9.5px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-1.5 py-0.5 rounded-full">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            v1.2
+          </span>
+        </div>
+
+        <!-- Thumbnail -->
+        <button
+          type="button"
+          id="latest-build-thumb"
+          class="relative w-full h-[116px] rounded-xl overflow-hidden border border-cream-line/80 bg-[#EDE6DA] mb-3 group cursor-pointer block focus:outline-none"
+          aria-label="Open Wanderer: The Lost Valleys details"
+        >
+          <div id="latest-build-art" class="w-full h-full transition-transform duration-300 group-hover:scale-105"></div>
+          <span class="absolute bottom-2 left-2 bg-ink/80 backdrop-blur-sm text-white font-mono text-[9px] px-2 py-0.5 rounded-md">
+            Mobile · APK
+          </span>
+        </button>
+
+        <div class="font-display font-bold text-[12.5px] leading-snug text-ink uppercase tracking-tight">
+          Wanderer: The Lost Valleys
+        </div>
+        <div class="text-[11px] text-ink-muted mt-0.5 mb-3">
+          Playable Beta · Android &amp; Web
+        </div>
+
+        <button
+          type="button"
+          id="latest-build-btn"
+          class="w-full py-2 px-3 rounded-xl bg-terra hover:bg-terra-hover active:scale-[0.98] text-white text-[12px] font-semibold flex items-center justify-center gap-1.5 transition-all shadow-sm"
+        >
+          <span>Play / Download</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14Z" />
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ============================================
+         MOBILE TOP BAR
+    ============================================= -->
+    <header class="md:hidden sticky top-0 z-30 bg-[#FCFBF8]/95 backdrop-blur-md border-b border-cream-line px-4 py-3 flex items-center justify-between">
+      <button type="button" data-nav="games" class="nav-trigger flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-cream-soft border border-cream-line flex items-center justify-center">
+          <svg viewBox="0 0 32 32" class="w-5 h-5" fill="none" aria-hidden="true">
+            <path d="M16 4c1.2 0 2 1 2 2.4V8h-4V6.4C14 5 14.8 4 16 4Z" fill="#6B4A2E"/>
+            <path d="M8 12.2C8 9 11.6 7 16 7s8 2 8 5.2c0 1.2-.8 2-2 2H10c-1.2 0-2-.8-2-2Z" fill="#8C5F3B"/>
+            <path d="M10 14h12v2.4C22 22 18.8 25.5 16 27c-2.8-1.5-6-5-6-10.6V14Z" fill="#D49A5A"/>
+            <path d="M22.5 11.5c2.2-1.8 4.4-2.1 5.6-1.4-1 2.2-2.6 4.2-5 4.8" fill="#5A8F56"/>
+          </svg>
+        </div>
+        <div class="text-left leading-tight">
+          <div class="font-display font-bold text-[12.5px] text-ink">OAKWOOD STUDIOS</div>
+          <div class="font-mono text-[8.5px] text-ink-subtle tracking-wider uppercase">// Indie Game Dev</div>
+        </div>
+      </button>
+
+      <button
+        type="button"
+        id="mobile-latest-btn"
+        class="px-3 py-1.5 rounded-lg bg-terra text-white text-[11px] font-semibold flex items-center gap-1 shadow-sm active:scale-95 transition-transform"
+      >
+        <span>Latest v1.2</span>
+        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14Z" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- ============================================
+         MAIN CONTENT AREA
+    ============================================= -->
+    <main class="flex-1 min-w-0 pb-24 md:pb-12">
+
+      <!-- Sticky Top Filter & Search Bar -->
+      <div id="top-search-bar" class="sticky top-[57px] md:top-0 z-20 bg-cream/92 backdrop-blur-md border-b border-cream-line/80 px-4 sm:px-7 lg:px-10 py-3.5">
+        <div class="max-w-[1180px] mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 flex-1 min-w-0">
+            <!-- Live Search -->
+            <div class="relative w-full sm:w-[270px] lg:w-[295px] shrink-0">
+              <svg class="w-4 h-4 text-ink-subtle absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Search games, platforms, tags..."
+                aria-label="Search games"
+                class="w-full pl-9 pr-14 py-2 rounded-full bg-white border border-cream-line text-[13px] text-ink placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-terra/30 focus:border-terra/60 shadow-[0_1px_2px_rgba(62,46,28,0.04)] transition"
+              />
+              <kbd class="hidden sm:inline-flex items-center font-mono text-[10px] text-ink-subtle bg-cream-soft border border-cream-line rounded-md px-1.5 py-0.5 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">
+                ⌘K
+              </kbd>
+            </div>
+          </div>
+
+          <!-- Right Social Icons -->
+          <div class="hidden lg:flex items-center gap-2 text-ink-muted">
+            <button type="button" data-social-id="itch" class="social-trigger p-2 rounded-lg hover:bg-cream-pill hover:text-ink transition" title="itch.io">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 9.5 6 4h12l2 5.5a3 3 0 0 1-5 2.2 3 3 0 0 1-6 0 3 3 0 0 1-5-2.2Z"/>
+                <path d="M5 12.5V20h14v-7.5"/>
+              </svg>
+            </button>
+            <button type="button" data-social-id="github" class="social-trigger p-2 rounded-lg hover:bg-cream-pill hover:text-ink transition" title="GitHub">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.1-1.46-1.1-1.46-.9-.62.07-.6.07-.6 1 .07 1.52 1.03 1.52 1.03.89 1.52 2.34 1.08 2.9.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/>
+              </svg>
+            </button>
+            <button type="button" data-social-id="x" class="social-trigger p-2 rounded-lg hover:bg-cream-pill hover:text-ink transition" title="X / Twitter">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M22 5.92c-.74.33-1.53.55-2.36.65a4.1 4.1 0 0 0 1.8-2.27 8.17 8.17 0 0 1-2.6 1 4.1 4.1 0 0 0-7 3.74 11.64 11.64 0 0 1-8.44-4.28 4.1 4.1 0 0 0 1.27 5.47 4.06 4.06 0 0 1-1.86-.51v.05a4.1 4.1 0 0 0 3.29 4.02 4.1 4.1 0 0 1-1.85.07 4.1 4.1 0 0 0 3.83 2.85A8.23 8.23 0 0 1 2 18.4 11.6 11.6 0 0 0 8.29 20.2c7.55 0 11.68-6.26 11.68-11.68l-.01-.53A8.3 8.3 0 0 0 22 5.92Z"/>
+              </svg>
+            </button>
+            <button type="button" data-nav="contact" class="nav-trigger relative ml-1 w-8 h-8 rounded-full bg-gradient-to-br from-[#6A8E62] to-[#3E5A38] border-2 border-white shadow-sm flex items-center justify-center text-white text-[11px] font-bold" title="Contact">
+              <span id="studio-initials-badge">OS</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white absolute -bottom-0.5 -right-0.5"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- View Container -->
+      <div class="w-full max-w-[1180px] mx-auto px-4 sm:px-7 lg:px-10 pt-7 box-border min-w-0">
+
+        <!-- MY GAMES (3D SHELF VIEW — DEFAULT) -->
+        <section id="view-games" class="app-view space-y-10 sm:space-y-12">
+          <!-- Shelves rendered dynamically by JS -->
+          <div id="shelves-container" class="space-y-11 sm:space-y-12"></div>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="hidden rounded-3xl bg-white/80 border border-cream-line p-10 text-center shadow-card">
+            <div class="w-12 h-12 rounded-2xl bg-cream-soft border border-cream-line flex items-center justify-center mx-auto mb-3 text-ink-muted">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-[16px] text-ink">No games match your search</h3>
+            <p class="text-[13px] text-ink-muted mt-1">Try a different title, platform, or tag.</p>
+            <button
+              type="button"
+              id="reset-filters-btn"
+              class="mt-4 px-4 py-2 rounded-full bg-ink text-white text-[12.5px] font-semibold hover:bg-ink/90 transition"
+            >
+              Clear Search
+            </button>
+          </div>
+        </section>
+
+        <!-- CONTACT VIEW -->
+        <section id="view-contact" class="app-view hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-5 gap-5 sm:gap-6 min-w-0 w-full">
+            <!-- Form placed first near top -->
+            <div class="min-w-0 w-full box-border lg:col-span-3 bg-white border border-cream-line rounded-3xl p-5 sm:p-7 shadow-card overflow-hidden">
+              <div class="font-mono text-[11px] uppercase tracking-widest text-terra mb-1">Say Hello</div>
+              <h1 class="font-display text-2xl font-bold text-ink mb-4">Send a Message</h1>
+              <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-4">
+                <input type="hidden" name="access_key" value="YAHAN_KEY" />
+                <input type="hidden" name="subject" value="New message from Indie Game Portfolio" />
+                <!-- Honeypot spam protection -->
+                <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display: none;" />
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="contact-name" class="block text-[12px] font-semibold text-ink mb-1.5">Name</label>
+                    <input id="contact-name" name="name" type="text" required placeholder="Your name"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-cream-line text-[13.5px] focus:outline-none focus:border-ink/40" />
+                  </div>
+                  <div>
+                    <label for="contact-email" class="block text-[12px] font-semibold text-ink mb-1.5">Email</label>
+                    <input id="contact-email" name="email" type="email" required placeholder="you@example.com"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-cream-line text-[13.5px] focus:outline-none focus:border-ink/40" />
+                  </div>
+                </div>
+                <div>
+                  <label for="contact-message" class="block text-[12px] font-semibold text-ink mb-1.5">Message</label>
+                  <textarea id="contact-message" name="message" rows="4" required placeholder="Write your message..."
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-cream-line text-[13.5px] resize-none focus:outline-none focus:border-ink/40"></textarea>
+                </div>
+
+                <div id="contact-status" class="hidden px-3.5 py-2.5 rounded-xl border text-[13px]" role="status" aria-live="polite"></div>
+
+                <button id="contact-submit-btn" type="submit"
+                  class="px-5 py-2.5 rounded-xl bg-terra hover:bg-terra-hover text-white text-[13.5px] font-semibold">
+                  Send Message
+                </button>
+              </form>
+            </div>
+
+            <!-- Email & live-only Social Links -->
+            <div id="contact-info-card" class="min-w-0 w-full box-border lg:col-span-2 bg-white border border-cream-line rounded-3xl p-5 sm:p-7 shadow-card overflow-hidden">
+              <h2 class="font-display text-lg font-bold text-ink">Contact Info</h2>
+              <div class="mt-4 space-y-3 text-[13px]">
+                <div id="contact-email-card" class="flex items-center gap-3 p-3 rounded-xl bg-cream border border-cream-line/80 min-w-0">
+                  <span class="shrink-0 w-8 h-8 rounded-lg bg-white border border-cream-line flex items-center justify-center text-terra">✉</span>
+                  <div class="min-w-0">
+                    <div class="text-[10.5px] text-ink-subtle font-mono uppercase">Email</div>
+                    <div id="contact-email-text" class="font-semibold text-ink truncate">Coming soon</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Shown ONLY when at least one social link has a live URL -->
+              <div id="contact-socials-section" class="hidden mt-5 pt-4 border-t border-cream-line">
+                <div class="font-mono text-[10.5px] uppercase tracking-widest text-ink-subtle mb-3">Social &amp; Links</div>
+                <div id="contact-socials-list" class="space-y-2"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ============================================
+       MOBILE BOTTOM NAVIGATION BAR
+  ============================================= -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#FCFBF8]/95 backdrop-blur-md border-t border-cream-line px-4 py-1.5 flex items-center justify-around" aria-label="Mobile navigation">
+    <button type="button" data-nav="games" class="nav-trigger mobile-nav-link flex flex-col items-center gap-0.5 px-6 py-1 rounded-xl text-[11px] font-semibold transition">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="2.5" y="6" width="19" height="12" rx="4" />
+        <path d="M7.5 12h3M9 10.5v3" />
+        <circle cx="15.5" cy="11" r="1" fill="currentColor" stroke="none"/>
+        <circle cx="17.5" cy="13" r="1" fill="currentColor" stroke="none"/>
+      </svg>
+      <span>My Games</span>
+    </button>
+    <button type="button" data-nav="contact" class="nav-trigger mobile-nav-link flex flex-col items-center gap-0.5 px-6 py-1 rounded-xl text-[11px] font-semibold transition">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="3" y="5" width="18" height="14" rx="2.5" />
+        <path d="m4 7 8 6 8-6" />
+      </svg>
+      <span>Contact</span>
+    </button>
+  </nav>
+
+  <!-- ============================================
+       INTERACTIVE GAME DETAIL MODAL
+  ============================================= -->
+  <div
+    id="game-modal"
+    class="fixed inset-0 z-50 hidden overflow-y-auto overflow-x-hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <!-- Separate backdrop layer (avoids WebView blur/clip bug) -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-[#1C1610]/60"></div>
+
+    <!-- Scrollable centering container (fits strictly inside 100vw) -->
+    <div id="modal-scroll-wrap" class="relative z-10 min-h-full w-full box-border flex items-start sm:items-center justify-center p-3 pb-8 sm:p-6">
+      <div class="modal-panel relative w-full max-w-[760px] min-w-0 box-border bg-[#FCFBF8] border border-cream-line rounded-2xl sm:rounded-3xl shadow-modal overflow-hidden my-auto">
+        <!-- Close Button -->
+        <button
+          type="button"
+          id="modal-close-btn"
+          class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-white border border-cream-line flex items-center justify-center text-ink-muted hover:text-ink shadow-sm transition"
+          aria-label="Close modal"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+
+        <!-- Modal Preview Stage -->
+        <div class="p-3 sm:p-6 pb-0 min-w-0">
+          <div class="relative w-full rounded-2xl overflow-hidden border border-cream-line bg-[#1F1C18] min-h-[175px] sm:min-h-[270px] aspect-video shadow-inner">
+            <div id="modal-stage-media" class="absolute inset-0 w-full h-full"></div>
+
+            <!-- Trailer / Screenshot Overlay Pill -->
+            <div class="absolute top-2.5 left-2.5 right-14 z-10 flex items-center gap-1.5 flex-wrap">
+              <span id="modal-shelf-badge" class="bg-white/95 text-ink text-[10.5px] sm:text-[11px] font-semibold px-2.5 py-0.5 sm:py-1 rounded-full shadow-sm">
+                In Development
+              </span>
+              <span id="modal-sample-badge" class="hidden bg-amber-100 text-amber-900 border border-amber-300/80 font-mono text-[9.5px] sm:text-[10px] font-semibold px-2 py-0.5 rounded-full">
+                SAMPLE
+              </span>
+              <span id="modal-rating-badge" class="hidden bg-ink/85 text-amber-300 font-mono text-[10.5px] sm:text-[11px] px-2.5 py-0.5 sm:py-1 rounded-full">
+                ★ 4.9
+              </span>
+            </div>
+          </div>
+
+          <!-- Thumbnail / Frame Switcher -->
+          <div id="modal-thumbs" class="flex items-center gap-2 mt-2.5 overflow-x-auto pb-1 min-w-0 max-w-full"></div>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="p-4 sm:p-6 pt-3.5 min-w-0">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 min-w-0">
+            <div class="min-w-0">
+              <h2 id="modal-title" class="font-display text-xl sm:text-2xl font-bold text-ink leading-tight break-words">Game Title</h2>
+              <div id="modal-subtitle" class="text-[12.5px] sm:text-[13px] text-ink-muted mt-0.5 break-words">PC · Mac · Switch</div>
+            </div>
+            <div id="modal-engine-pill" class="shrink-0 self-start font-mono text-[10.5px] sm:text-[11px] bg-cream-pill border border-cream-line text-ink px-2.5 py-1 rounded-lg">
+              Godot 4
+            </div>
+          </div>
+
+          <div class="mt-3.5 min-w-0">
+            <p id="modal-desc" class="text-[13.5px] sm:text-[14px] text-ink/85 leading-relaxed break-words whitespace-pre-line">
+              Game description appears here.
+            </p>
+            <button
+              type="button"
+              id="modal-readmore-btn"
+              class="hidden mt-1.5 text-[12.5px] font-semibold text-terra hover:underline focus:outline-none"
+            >
+              Read more
+            </button>
+          </div>
+
+          <!-- Tags -->
+          <div id="modal-tags" class="flex flex-wrap gap-1.5 mt-3.5 min-w-0"></div>
+
+          <!-- Store & Download Links (2-column grid on mobile) -->
+          <div class="mt-5 pt-4 border-t border-cream-line min-w-0">
+            <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-ink-subtle">Get this game</div>
+              <span id="modal-stores-sample-note" class="hidden font-mono text-[9.5px] font-semibold text-amber-800 bg-amber-100 border border-amber-200 px-2 py-0.5 rounded-full">
+                SAMPLE dummy links
+              </span>
+            </div>
+
+            <!-- Only links that exist are rendered here; 2 cols on mobile, 3 on sm+ -->
+            <div id="modal-stores-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 min-w-0"></div>
+
+            <!-- Shown when a game has zero live store/play/APK links -->
+            <div id="modal-coming-soon-box" class="hidden items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-cream border border-dashed border-cream-line text-ink-muted text-[12.5px] font-medium">
+              <span class="inline-flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+                <span>Coming soon</span>
+              </span>
+              <span class="font-mono text-[10px] text-ink-subtle">Links not added yet</span>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between gap-2 flex-wrap">
+              <div id="modal-build-meta" class="font-mono text-[10.5px] sm:text-[11px] text-ink-subtle">
+                Updated Dec 2026
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-page Toast Notification -->
+  <div
+    id="toast"
+    class="toast-banner fixed bottom-20 md:bottom-6 left-1/2 z-[60] max-w-[90vw] bg-ink text-white text-[12.5px] font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="w-2 h-2 rounded-full bg-terra shrink-0"></span>
+    <span id="toast-text">Action triggered</span>
+  </div>
+
+  <!-- ============================================
+       EXTERNAL PORTFOLIO DATA (Edit portfolio-data.js!)
+  ============================================= -->
+  <script src="./portfolio-data.js"></script>
+
+  <script>
+    const DATA = window.PORTFOLIO_DATA || {
+      isSampleData: true,
+      sampleLabel: 'SAMPLE',
+      studio: { name: 'OAKWOOD STUDIOS', tagline: '// Indie Game Dev', initials: 'OS' },
+      contact: { email: '', emailPlaceholder: 'Add email in portfolio-data.js', storefronts: '', responseTime: '', socials: [] },
+      shelves: [],
+      latestBuild: null,
+      games: [],
+    };
+    const SHELVES = DATA.shelves || [];
+    const LATEST_BUILD = DATA.latestBuild;
+    const GAMES = DATA.games || [];
+
+    // Returns true only for real http(s) links
+    function hasLiveUrl(url) {
+      return typeof url === 'string' && /^https?:\/\//i.test(url.trim());
+    }
+
+    // Format platforms array cleanly (e.g., ["PC", "Mac", "Switch"] -> "PC · Mac · Switch")
+    function formatPlatformsText(platforms) {
+      if (Array.isArray(platforms)) return platforms.join(' · ');
+      return String(platforms || '');
+    }
+
+    // Store catalog metadata (2-col buttons on phone)
+    const STORE_META = [
+      {
+        key: 'googlePlay',
+        label: 'Google Play',
+        platformHint: 'Android',
+        icon: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.5a1 1 0 0 0-.6.92v17.16a1 1 0 0 0 1.5.86l15.4-8.58a1 1 0 0 0 0-1.72L4.5 2.56a1 1 0 0 0-.9-.06Z"/></svg>`,
+      },
+      {
+        key: 'appStore',
+        label: 'App Store',
+        platformHint: 'iOS',
+        icon: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.63c-.02-2.06 1.68-3.05 1.76-3.1-.96-1.4-2.45-1.59-2.98-1.61-1.27-.13-2.48.75-3.12.75-.64 0-1.63-.73-2.69-.71-1.38.02-2.66.8-3.37 2.04-1.44 2.49-.37 6.18 1.03 8.2.68.99 1.5 2.1 2.57 2.06 1.03-.04 1.42-.67 2.67-.67 1.24 0 1.6.67 2.68.65 1.11-.02 1.81-1.01 2.49-2 .78-1.15 1.11-2.26 1.13-2.32-.02-.01-2.15-.83-2.17-3.29ZM14.3 6.53c.57-.69.95-1.65.85-2.6-.82.03-1.81.55-2.4 1.23-.53.61-.99 1.59-.86 2.53.91.07 1.84-.46 2.41-1.16Z"/></svg>`,
+      },
+      {
+        key: 'getApps',
+        label: 'GetApps (Mi)',
+        platformHint: 'Android',
+        icon: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8 15V9.5a2 2 0 0 1 4 0V15M12 15v-5.5a2 2 0 0 1 4 0V15"/></svg>`,
+      },
+      {
+        key: 'tapTap',
+        label: 'TapTap',
+        platformHint: 'Android',
+        icon: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 10h8M12 10v6"/></svg>`,
+      },
+      {
+        key: 'itchIo',
+        label: 'itch.io',
+        platformHint: 'PC',
+        icon: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 6 4h12l2 5.5a3 3 0 0 1-5 2.2 3 3 0 0 1-6 0 3 3 0 0 1-5-2.2Z"/><path d="M5 12.5V20h14v-7.5"/></svg>`,
+      },
+      {
+        key: 'oppoAppMarket',
+        label: 'OPPO App Market',
+        platformHint: 'Android',
+        icon: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z"/></svg>`,
+      },
+      {
+        key: 'realmeStore',
+        label: 'realme Store',
+        platformHint: 'Android',
+        icon: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9.5 16V9h3a2.2 2.2 0 0 1 0 4.4H9.5M12.5 13.4 15 16"/></svg>`,
+      },
+    ];
+
+    // Keep platform text & active store buttons strictly in sync
+    function getEffectivePlatforms(game) {
+      const base = Array.isArray(game.platforms) ? game.platforms : [game.platforms].filter(Boolean);
+      const stores = game.stores || {};
+      const activeStores = STORE_META.filter((s) => hasLiveUrl(stores[s.key]));
+      const hasApk = game.hasAndroid === true && hasLiveUrl(game.apkUrl);
+      if (activeStores.length === 0 && !hasApk) return base;
+
+      const derived = [];
+      const add = (p) => { if (!derived.includes(p)) derived.push(p); };
+      if (activeStores.some((s) => s.key === 'googlePlay' || s.key === 'getApps' || s.key === 'tapTap' || s.key === 'oppoAppMarket' || s.key === 'realmeStore') || hasApk) add('Android');
+      if (activeStores.some((s) => s.key === 'appStore')) add('iOS');
+      if (activeStores.some((s) => s.key === 'itchIo')) {
+        add('PC');
+        if (base.includes('Web')) add('Web');
+      }
+      if (hasLiveUrl(game.playUrl)) add('Web');
+      return derived.length ? derived : base;
+    }
+
+    // Tiny platform icon SVG helper
+    function getPlatformIcon(name) {
+      const n = String(name || '').toLowerCase();
+      if (n.includes('android') || n.includes('mobile')) {
+        return `<svg class="w-2.5 h-2.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/></svg>`;
+      }
+      if (n.includes('switch') || n.includes('console')) {
+        return `<svg class="w-2.5 h-2.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><circle cx="8" cy="12" r="1.5" fill="currentColor"/></svg>`;
+      }
+      if (n.includes('web')) {
+        return `<svg class="w-2.5 h-2.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg>`;
+      }
+      return `<svg class="w-2.5 h-2.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>`;
+    }
+
+    /*
+     * BUILT-IN ILLUSTRATED SVG COVERS
+     * Gives every placeholder card crisp, bespoke art offline.
+     */
+    function getCoverSVG(artKey, title = '', variant = 'cover') {
+      const safeTitle = String(title).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const arts = {
+        echoes: `
+          <svg viewBox="0 0 180 240" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="eaSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3E8E85"/>
+                <stop offset="55%" stop-color="#90C7B5"/>
+                <stop offset="100%" stop-color="#E7E9C8"/>
+              </linearGradient>
+            </defs>
+            <rect width="180" height="240" fill="url(#eaSky)"/>
+            <circle cx="90" cy="112" r="34" fill="#FBF5DA" opacity="0.72"/>
+            <path d="M0 155 Q45 112 95 142 T180 132 V240 H0Z" fill="#5D8F74"/>
+            <path d="M0 175 Q60 138 125 168 T180 160 V240 H0Z" fill="#3D6B53"/>
+            <path d="M18 190 L28 138 L38 190Z M142 186 L154 128 L166 186Z M126 196 L136 150 L146 196Z" fill="#2A4C3A"/>
+            <rect x="0" y="188" width="180" height="52" fill="#2B4837"/>
+            <circle cx="90" cy="176" r="6" fill="#FCD379" opacity="0.9"/>
+            <path d="M84 188 L90 166 L96 188Z" fill="#1F3327"/>
+            <circle cx="90" cy="162" r="4" fill="#EBD8BE"/>
+          </svg>`,
+        skyward: `
+          <svg viewBox="0 0 180 240" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="skSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3C82BD"/>
+                <stop offset="55%" stop-color="#87C3E8"/>
+                <stop offset="100%" stop-color="#EFF6F8"/>
+              </linearGradient>
+            </defs>
+            <rect width="180" height="240" fill="url(#skSky)"/>
+            <circle cx="136" cy="58" r="22" fill="#FFF7DF" opacity="0.9"/>
+            <path d="M0 138 Q30 120 62 135 Q92 115 128 136 Q155 122 180 135 V240 H0Z" fill="#FFFFFF" opacity="0.88"/>
+            <path d="M0 165 L52 142 L106 172 L152 146 L180 162 V240 H0Z" fill="#6F8C9E"/>
+            <path d="M18 240 L74 166 L128 192 L180 176 V240Z" fill="#B68B66"/>
+            <path d="M70 167 L80 144 L89 169Z" fill="#324B5B"/>
+            <circle cx="80" cy="139" r="4.5" fill="#F0D1B4"/>
+            <path d="M80 144 L94 137" stroke="#D9683F" stroke-width="3" stroke-linecap="round"/>
+          </svg>`,
+        clockwork: `
+          <svg viewBox="0 0 180 240" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="cwBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3C4632"/>
+                <stop offset="60%" stop-color="#586342"/>
+                <stop offset="100%" stop-color="#2D3324"/>
+              </linearGradient>
+            </defs>
+            <rect width="180" height="240" fill="url(#cwBg)"/>
+            <circle cx="90" cy="132" r="56" fill="#C9A25B" opacity="0.22"/>
+            <g transform="translate(90 134)" fill="none" stroke="#D4AF67" stroke-width="9">
+              <circle r="31"/>
+              <circle r="10" fill="#3C4632" stroke-width="5"/>
+              <path d="M0 -42 V-28 M0 28 V42 M-42 0 H-28 M28 0 H42 M-30 -30 L-20 -20 M20 20 L30 30 M30 -30 L20 -20 M-20 20 L-30 30"/>
+            </g>
+            <path d="M0 198 Q50 168 100 188 T180 176 V240 H0Z" fill="#2A3A24"/>
+            <circle cx="32" cy="180" r="10" fill="#6B8E52"/>
+            <circle cx="148" cy="176" r="12" fill="#6B8E52"/>
+            <circle cx="132" cy="108" r="5" fill="#FBE5A2" opacity="0.8"/>
+            <circle cx="48" cy="96" r="4" fill="#FBE5A2" opacity="0.7"/>
+          </svg>`,
+        nebula: `
+          <svg viewBox="0 0 180 240" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="nbBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1E1842"/>
+                <stop offset="55%" stop-color="#3F2468"/>
+                <stop offset="100%" stop-color="#152348"/>
+              </linearGradient>
+            </defs>
+            <rect width="180" height="240" fill="url(#nbBg)"/>
+            <circle cx="34" cy="40" r="1.5" fill="#fff"/>
+            <circle cx="150" cy="68" r="2" fill="#9AF0FF"/>
+            <circle cx="62" cy="112" r="1.4" fill="#fff"/>
+            <circle cx="142" cy="142" r="1.5" fill="#FF9CE4"/>
+            <path d="M0 196 L90 120 L180 196" stroke="#5CE1E6" stroke-width="2" fill="none" opacity="0.45"/>
+            <path d="M0 218 L90 130 L180 218" stroke="#FF6BC1" stroke-width="2" fill="none" opacity="0.4"/>
+            <path d="M22 240 L76 160" stroke="#FF6BC1" stroke-width="5" stroke-linecap="round"/>
+            <path d="M36 240 L84 166" stroke="#5CE1E6" stroke-width="4" stroke-linecap="round"/>
+            <g transform="translate(96 146) rotate(-28)">
+              <path d="M0 -30 L18 18 L0 10 L-18 18 Z" fill="#F0F5FF"/>
+              <path d="M0 -30 L18 18 L0 10 Z" fill="#B6C6E8"/>
+              <ellipse cx="0" cy="-4" rx="5" ry="9" fill="#5CE1E6"/>
+            </g>
+          </svg>`,
+        forestfolk: `
+          <svg viewBox="0 0 180 240" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="ffBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#284231"/>
+                <stop offset="60%" stop-color="#4A6B48"/>
+                <stop offset="100%" stop-color="#223121"/>
+              </linearGradient>
+            </defs>
+            <rect width="180" height="240" fill="url(#ffBg)"/>
+            <rect x="20" y="0" width="16" height="240" fill="#1D2E21" opacity="0.7"/>
+            <rect x="142" y="0" width="22" height="240" fill="#1D2E21" opacity="0.7"/>
+            <circle cx="90" cy="118" r="38" fill="#D9F0B8" opacity="0.18"/>
+            <ellipse cx="90" cy="198" rx="82" ry="30" fill="#354C2E"/>
+            <path d="M58 178 C58 158 122 158 122 178 Z" fill="#D9683F"/>
+            <circle cx="78" cy="168" r="4" fill="#FBEBD2"/>
+            <circle cx="102" cy="171" r="3.5" fill="#FBEBD2"/>
+            <rect x="81" y="178" width="18" height="20" rx="5" fill="#EFE4CC"/>
+            <circle cx="86" cy="187" r="1.8" fill="#2A241E"/>
+            <circle cx="94" cy="187" r="1.8" fill="#2A241E"/>
+            <circle cx="52" cy="126" r="3.5" fill="#FFE680"/>
+            <circle cx="128" cy="140" r="3" fill="#FFE680"/>
+          </svg>`,
+        tower: `
+          <svg viewBox="0 0 180 240" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="ttSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3E92C4"/>
+                <stop offset="65%" stop-color="#A8DAED"/>
+                <stop offset="100%" stop-color="#287BA3"/>
+              </linearGradient>
+            </defs>
+            <rect width="180" height="240" fill="url(#ttSky)"/>
+            <rect y="168" width="180" height="72" fill="#25749B"/>
+            <path d="M0 176 Q45 166 90 176 T180 176" stroke="#D9F2FA" stroke-width="3" fill="none" opacity="0.65"/>
+            <path d="M0 198 Q45 188 90 198 T180 198" stroke="#D9F2FA" stroke-width="2.5" fill="none" opacity="0.45"/>
+            <ellipse cx="90" cy="168" rx="46" ry="12" fill="#D9B78C"/>
+            <rect x="75" y="102" width="30" height="66" fill="#F8F3E8"/>
+            <rect x="75" y="122" width="30" height="14" fill="#D9683F"/>
+            <path d="M72 102 L90 84 L108 102 Z" fill="#C65132"/>
+            <rect x="82" y="92" width="16" height="10" fill="#FFE99A"/>
+            <path d="M98 97 L180 72 L180 120 Z" fill="#FFF7CA" opacity="0.26"/>
+          </svg>`,
+        tunnels: `
+          <svg viewBox="0 0 180 240" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="tnGlow" cx="50%" cy="62%" r="48%">
+                <stop offset="0%" stop-color="#FFD17A"/>
+                <stop offset="45%" stop-color="#9A5C2C"/>
+                <stop offset="100%" stop-color="#221712"/>
+              </radialGradient>
+            </defs>
+            <rect width="180" height="240" fill="url(#tnGlow)"/>
+            <path d="M0 0 H180 V240 H0Z M42 150 A48 48 0 1 0 138 150 A48 48 0 1 0 42 150Z" fill="#2A1C14" fill-rule="evenodd"/>
+            <path d="M52 178 Q90 120 128 178 V240 H52Z" fill="#59351C" opacity="0.35"/>
+            <circle cx="90" cy="158" r="7" fill="#FFEBA3"/>
+            <path d="M84 182 L90 162 L96 182Z" fill="#2F2119"/>
+            <circle cx="62" cy="166" r="4" fill="#7CE4FF" opacity="0.8"/>
+            <circle cx="122" cy="172" r="3.5" fill="#7CE4FF" opacity="0.7"/>
+          </svg>`,
+        wanderer: `
+          <svg viewBox="0 0 220 140" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="waSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#89B9C9"/>
+                <stop offset="60%" stop-color="#E7D8BF"/>
+                <stop offset="100%" stop-color="#C9A87E"/>
+              </linearGradient>
+            </defs>
+            <rect width="220" height="140" fill="url(#waSky)"/>
+            <circle cx="164" cy="40" r="18" fill="#FFF7E2" opacity="0.85"/>
+            <path d="M0 94 L42 54 L88 86 L138 48 L190 88 L220 72 V140 H0Z" fill="#8EA08E"/>
+            <path d="M0 108 L64 78 L128 104 L182 76 L220 96 V140 H0Z" fill="#5A725A"/>
+            <path d="M0 122 Q70 98 140 118 T220 112 V140 H0Z" fill="#3C503C"/>
+            <rect x="104" y="88" width="12" height="22" rx="3" fill="#D9683F"/>
+            <circle cx="110" cy="84" r="4" fill="#F2D7B6"/>
+          </svg>`,
+        neondrift: `
+          <svg viewBox="0 0 160 120" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="ndBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#221343"/>
+                <stop offset="55%" stop-color="#7D2982"/>
+                <stop offset="100%" stop-color="#19163A"/>
+              </linearGradient>
+            </defs>
+            <rect width="160" height="120" fill="url(#ndBg)"/>
+            <circle cx="80" cy="56" r="24" fill="#FF7E67" opacity="0.9"/>
+            <rect x="0" y="64" width="160" height="56" fill="#181238"/>
+            <path d="M0 80 H160 M0 96 H160 M80 64 L10 120 M80 64 L150 120" stroke="#5CE1E6" stroke-width="1.5" opacity="0.65"/>
+            <path d="M56 88 L68 74 H92 L104 88 Z" fill="#E93DF4"/>
+            <rect x="52" y="88" width="56" height="9" rx="3" fill="#35E6FF"/>
+          </svg>`,
+        flora: `
+          <svg viewBox="0 0 160 120" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <rect width="160" height="120" fill="#F4EFE4"/>
+            <path d="M40 120 Q46 82 54 68" stroke="#5B8A56" stroke-width="3" fill="none"/>
+            <path d="M82 120 Q80 78 78 58" stroke="#5B8A56" stroke-width="3" fill="none"/>
+            <path d="M120 120 Q114 84 106 64" stroke="#5B8A56" stroke-width="3" fill="none"/>
+            <circle cx="54" cy="64" r="10" fill="#E37C5F"/>
+            <circle cx="54" cy="64" r="4" fill="#FCE7A2"/>
+            <circle cx="78" cy="54" r="11" fill="#F0B85A"/>
+            <circle cx="78" cy="54" r="4" fill="#7D5234"/>
+            <circle cx="106" cy="60" r="9" fill="#E69AA4"/>
+            <circle cx="106" cy="60" r="3.5" fill="#FFF3C8"/>
+          </svg>`,
+        grapplebot: `
+          <svg viewBox="0 0 160 120" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <rect width="160" height="120" fill="#2A313C"/>
+            <rect x="0" y="96" width="56" height="24" fill="#465161"/>
+            <rect x="108" y="84" width="52" height="36" fill="#465161"/>
+            <circle cx="80" cy="24" r="6" fill="#F5B44C"/>
+            <line x1="80" y1="24" x2="54" y2="66" stroke="#E5ECF5" stroke-width="2" stroke-dasharray="4 3"/>
+            <rect x="44" y="64" width="18" height="18" rx="4" fill="#F2F6FA"/>
+            <circle cx="56" cy="72" r="2.5" fill="#2A313C"/>
+          </svg>`,
+        paperrealms: `
+          <svg viewBox="0 0 160 120" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <rect width="160" height="120" fill="#E9E2D4"/>
+            <polygon points="18,108 58,46 86,108" fill="#D47451"/>
+            <polygon points="58,46 86,108 106,92" fill="#B85B3B"/>
+            <polygon points="74,108 108,52 146,108" fill="#5D92A4"/>
+            <polygon points="108,52 146,108 160,96" fill="#437486"/>
+            <polygon points="62,48 92,38 78,56" fill="#FAF7F0"/>
+          </svg>`,
+        chronojam: `
+          <svg viewBox="0 0 160 120" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="cjBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2D295B"/>
+                <stop offset="100%" stop-color="#4A4185"/>
+              </linearGradient>
+            </defs>
+            <rect width="160" height="120" fill="url(#cjBg)"/>
+            <circle cx="80" cy="68" r="30" fill="#F5F1E3" stroke="#D1B26D" stroke-width="5"/>
+            <line x1="80" y1="68" x2="80" y2="48" stroke="#2D295B" stroke-width="3" stroke-linecap="round"/>
+            <line x1="80" y1="68" x2="96" y2="74" stroke="#D9683F" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="32" cy="34" r="2.5" fill="#FDE68A"/>
+            <circle cx="128" cy="40" r="2" fill="#C4B5FD"/>
+          </svg>`,
+        amberhollow: `
+          <svg viewBox="0 0 180 240" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <rect width="180" height="240" fill="#D98B45"/>
+            <circle cx="90" cy="116" r="48" fill="#FAD28B" opacity="0.65"/>
+            <path d="M0 165 Q50 132 105 160 T180 148 V240 H0Z" fill="#9E4F26"/>
+            <path d="M0 190 Q60 162 125 186 T180 178 V240 H0Z" fill="#632E18"/>
+            <rect x="70" y="138" width="40" height="40" rx="4" fill="#F4DFC1"/>
+            <polygon points="62,140 90,114 118,140" fill="#7D331B"/>
+            <rect x="84" y="154" width="12" height="14" rx="2" fill="#F9BE57"/>
+            <circle cx="34" cy="148" r="18" fill="#C9592C"/>
+            <circle cx="146" cy="144" r="22" fill="#B84B24"/>
+          </svg>`,
+        ironlantern: `
+          <svg viewBox="0 0 180 240" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <rect width="180" height="240" fill="#233240"/>
+            <circle cx="90" cy="134" r="52" fill="#F7C972" opacity="0.24"/>
+            <circle cx="90" cy="134" r="24" fill="#FFD98B" opacity="0.45"/>
+            <path d="M0 186 Q90 156 180 186 V240 H0Z" fill="#172029"/>
+            <rect x="76" y="114" width="28" height="40" rx="4" fill="#FFE6A4" stroke="#364656" stroke-width="5"/>
+            <path d="M82 114 V104 Q90 94 98 104 V114" fill="none" stroke="#8595A5" stroke-width="4"/>
+            <path d="M0 152 Q45 144 90 154 T180 148" stroke="#6E8294" stroke-width="3" fill="none" opacity="0.4"/>
+          </svg>`,
+        mossmarble: `
+          <svg viewBox="0 0 180 240" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <rect width="180" height="240" fill="#709472"/>
+            <circle cx="128" cy="66" r="28" fill="#E8F0D8" opacity="0.7"/>
+            <rect x="36" y="128" width="108" height="112" rx="8" fill="#E6E1D3"/>
+            <rect x="52" y="106" width="76" height="24" rx="4" fill="#D5CFBE"/>
+            <rect x="66" y="146" width="48" height="94" fill="#63A8A8" opacity="0.75"/>
+            <circle cx="48" cy="132" r="14" fill="#4B7549"/>
+            <circle cx="132" cy="128" r="16" fill="#4B7549"/>
+            <circle cx="62" cy="108" r="10" fill="#5D8C57"/>
+          </svg>`,
+        starlightpost: `
+          <svg viewBox="0 0 180 240" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <rect width="180" height="240" fill="#231F46"/>
+            <circle cx="38" cy="52" r="2" fill="#FFF"/>
+            <circle cx="144" cy="48" r="2.5" fill="#FCE588"/>
+            <circle cx="126" cy="102" r="1.5" fill="#A5D8FF"/>
+            <circle cx="52" cy="156" r="2" fill="#FFF"/>
+            <circle cx="90" cy="132" r="36" fill="#5C50A8" opacity="0.5"/>
+            <g transform="translate(90 132) rotate(-14)">
+              <rect x="-34" y="-22" width="68" height="44" rx="6" fill="#F8F3E8"/>
+              <path d="M-34 -22 L0 6 L34 -22" fill="none" stroke="#D9683F" stroke-width="3"/>
+              <circle cx="18" cy="8" r="6" fill="#F6C86E"/>
+            </g>
+          </svg>`,
+        sunbakedharbor: `
+          <svg viewBox="0 0 180 240" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <rect width="180" height="240" fill="#59B0D6"/>
+            <rect y="168" width="180" height="72" fill="#2882B0"/>
+            <circle cx="48" cy="68" r="24" fill="#FFF2BF"/>
+            <rect x="34" y="128" width="46" height="42" fill="#F8F1E5"/>
+            <polygon points="28,128 57,108 86,128" fill="#D9683F"/>
+            <rect x="86" y="114" width="52" height="56" fill="#F2E7D5"/>
+            <polygon points="80,114 112,92 144,114" fill="#C95833"/>
+            <path d="M0 186 Q60 176 120 188 T180 182" stroke="#D9F2FA" stroke-width="3" fill="none" opacity="0.7"/>
+          </svg>`,
+        kitekeeper: `
+          <svg viewBox="0 0 180 240" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <rect width="180" height="240" fill="#7AC3E3"/>
+            <path d="M0 178 Q55 142 118 172 T180 160 V240 H0Z" fill="#5E996B"/>
+            <path d="M88 214 Q74 166 102 126" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="4 4"/>
+            <g transform="translate(104 112) rotate(18)">
+              <polygon points="0,-28 22,0 0,32 -22,0" fill="#E86A48"/>
+              <polygon points="0,-28 22,0 0,0" fill="#F7C768"/>
+              <polygon points="0,0 22,0 0,32" fill="#C94F32"/>
+            </g>
+            <circle cx="42" cy="70" r="18" fill="#FFFFFF" opacity="0.75"/>
+          </svg>`,
+        obsidianspire: `
+          <svg viewBox="0 0 180 240" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <rect width="180" height="240" fill="#2A2238"/>
+            <circle cx="90" cy="112" r="46" fill="#A06CD5" opacity="0.28"/>
+            <polygon points="62,240 90,62 118,240" fill="#1A1424"/>
+            <polygon points="74,240 90,74 102,240" fill="#3B2E52"/>
+            <polygon points="82,118 90,94 98,118 90,136" fill="#E0A8FF"/>
+            <path d="M0 206 L180 186 V240 H0Z" fill="#120E19"/>
+          </svg>`,
+        berryalmanac: `
+          <svg viewBox="0 0 180 240" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <rect width="180" height="240" fill="#8C3B50"/>
+            <rect x="18" y="34" width="144" height="176" rx="12" fill="#F7EFE2" opacity="0.16"/>
+            <path d="M90 198 Q88 140 90 108" stroke="#85B073" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path d="M90 144 Q62 132 58 112" stroke="#85B073" stroke-width="4" fill="none"/>
+            <path d="M90 144 Q118 132 122 112" stroke="#85B073" stroke-width="4" fill="none"/>
+            <circle cx="90" cy="108" r="18" fill="#E65A76"/>
+            <circle cx="62" cy="118" r="15" fill="#D14765"/>
+            <circle cx="118" cy="118" r="15" fill="#D14765"/>
+            <circle cx="84" cy="102" r="4" fill="#FFD1DB"/>
+          </svg>`,
+        voxelfoundry: `
+          <svg viewBox="0 0 160 120" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <rect width="160" height="120" fill="#32404E"/>
+            <polygon points="80,28 114,48 80,68 46,48" fill="#F09854"/>
+            <polygon points="46,48 80,68 80,104 46,84" fill="#C96F34"/>
+            <polygon points="114,48 80,68 80,104 114,84" fill="#9E5122"/>
+            <rect x="70" y="36" width="20" height="20" fill="#FFD88A" opacity="0.7" transform="rotate(45 80 46)"/>
+          </svg>`,
+        pulsegrid: `
+          <svg viewBox="0 0 160 120" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <rect width="160" height="120" fill="#181A2B"/>
+            <circle cx="44" cy="48" r="9" fill="#3B4269"/>
+            <circle cx="80" cy="48" r="11" fill="#5CE1E6"/>
+            <circle cx="116" cy="48" r="9" fill="#3B4269"/>
+            <circle cx="44" cy="84" r="9" fill="#FF6BC1"/>
+            <circle cx="80" cy="84" r="9" fill="#3B4269"/>
+            <circle cx="116" cy="84" r="11" fill="#FFE066"/>
+            <circle cx="80" cy="48" r="20" fill="none" stroke="#5CE1E6" stroke-width="2" opacity="0.45"/>
+          </svg>`,
+        frogferry: `
+          <svg viewBox="0 0 160 120" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <rect width="160" height="120" fill="#5E9E8C"/>
+            <ellipse cx="38" cy="88" rx="22" ry="10" fill="#467A4B"/>
+            <ellipse cx="128" cy="92" rx="20" ry="9" fill="#467A4B"/>
+            <path d="M48 76 Q80 100 112 76 L104 66 H56 Z" fill="#9E683B"/>
+            <circle cx="80" cy="58" r="13" fill="#77B858"/>
+            <circle cx="72" cy="47" r="5" fill="#77B858"/>
+            <circle cx="88" cy="47" r="5" fill="#77B858"/>
+            <circle cx="72" cy="47" r="2.2" fill="#1C2418"/>
+            <circle cx="88" cy="47" r="2.2" fill="#1C2418"/>
+          </svg>`,
+        moonbakery: `
+          <svg viewBox="0 0 160 120" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <rect width="160" height="120" fill="#2B2748"/>
+            <circle cx="80" cy="68" r="32" fill="#FBE3A1" opacity="0.22"/>
+            <path d="M96 42 A26 26 0 1 0 96 94 A19 19 0 1 1 96 42 Z" fill="#F5C469"/>
+            <circle cx="38" cy="36" r="2" fill="#FFF"/>
+            <circle cx="126" cy="44" r="2.5" fill="#FFE6A4"/>
+            <circle cx="118" cy="88" r="1.5" fill="#FFF"/>
+          </svg>`,
+      };
+
+      const base = arts[artKey] || arts.echoes;
+      if (variant === 'stage' && safeTitle) {
+        const hasTrailer = arguments[3] === true;
+        return `
+          <div class="relative w-full h-full">
+            ${base}
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+            <div class="absolute inset-0 flex items-center justify-center p-4">
+              ${
+                hasTrailer
+                  ? `<div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-lg">
+                       <svg class="w-6 h-6 sm:w-7 sm:h-7 ml-1" viewBox="0 0 24 24" fill="currentColor">
+                         <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14Z" />
+                       </svg>
+                     </div>`
+                  : `<div class="bg-black/65 border border-white/20 text-white px-3.5 py-2 rounded-full text-[11.5px] sm:text-[12.5px] font-medium flex items-center gap-2 shadow-md">
+                       <span class="w-2 h-2 rounded-full bg-amber-300"></span>
+                       <span>Trailer coming soon</span>
+                     </div>`
+              }
+            </div>
+            <div class="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between gap-2 text-white">
+              <div class="min-w-0">
+                <div class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-widest opacity-80">${hasTrailer ? 'Trailer' : 'Preview'}</div>
+                <div class="font-display font-bold text-sm sm:text-lg leading-tight truncate">${safeTitle}</div>
+              </div>
+              <span class="shrink-0 font-mono text-[9.5px] sm:text-[10.5px] bg-black/60 px-2 py-0.5 rounded">${hasTrailer ? 'Watch' : 'Coming soon'}</span>
+            </div>
+          </div>`;
+      }
+      return base;
+    }
+
+    function renderArt(game, variant = 'cover') {
+      if (game.coverImage) {
+        return `<img src="${game.coverImage}" alt="${game.title}" class="w-full h-full object-cover" />`;
+      }
+      return getCoverSVG(game.artKey, game.title, variant, hasLiveUrl(game.trailerUrl));
+    }
+
+    // ============================================
+    // APP STATE
+    // ============================================
+    const state = {
+      view: 'games',
+      filter: 'all',
+      search: '',
+      activeGame: null,
+      activeFrame: 0,
+    };
+
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => document.querySelectorAll(sel);
+
+    // ============================================
+    // NAVIGATION
+    // ============================================
+    function setView(viewName) {
+      state.view = viewName;
+      $$('.app-view').forEach((sec) => sec.classList.add('hidden'));
+      const target = $(`#view-${viewName}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.remove('animate-shelf-in');
+        void target.offsetWidth;
+        target.classList.add('animate-shelf-in');
+      }
+
+      // Hide search bar on Contact page
+      const searchBar = $('#top-search-bar');
+      if (searchBar) searchBar.classList.toggle('hidden', viewName === 'contact');
+
+      // Desktop sidebar active states
+      $$('.sidebar-link').forEach((btn) => {
+        const active = btn.dataset.nav === viewName;
+        btn.classList.toggle('bg-cream-pill', active);
+        btn.classList.toggle('text-ink', active);
+        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('text-ink-muted', !active);
+        btn.classList.toggle('hover:bg-cream-soft', !active);
+        btn.classList.toggle('hover:text-ink', !active);
+      });
+
+      // Mobile bottom nav active states
+      $$('.mobile-nav-link').forEach((btn) => {
+        const active = btn.dataset.nav === viewName;
+        btn.classList.toggle('text-terra', active);
+        btn.classList.toggle('text-ink-muted', !active);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ============================================
+    // FILTER & SEARCH
+    // ============================================
+    function updateFilterPills() {
+      $$('.filter-pill').forEach((pill) => {
+        const active = pill.dataset.filter === state.filter;
+        pill.className = active
+          ? 'filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold transition-all bg-ink text-white shadow-sm'
+          : 'filter-pill shrink-0 px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold transition-all bg-white text-ink-muted border border-cream-line hover:text-ink hover:border-ink/25';
+      });
+    }
+
+    function matchesFilters(game) {
+      const catOk = state.filter === 'all' || game.categories.includes(state.filter);
+      if (!catOk) return false;
+      const q = state.search.trim().toLowerCase();
+      if (!q) return true;
+      const haystack = [
+        game.title,
+        game.shortDescription,
+        game.fullDescription,
+        formatPlatformsText(getEffectivePlatforms(game)),
+        game.engine,
+        ...(game.tags || []),
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    }
+
+    // ============================================
+    // RENDER 3D SHELVES
+    // ============================================
+    function createGameCardHTML(game, style) {
+      if (style === 'cartridge') {
+        const lightLabel = game.artKey === 'flora' || game.artKey === 'paperrealms';
+        return `
+          <button
+            type="button"
+            class="game-item-btn group"
+            data-game-id="${game.id}"
+            aria-label="Inspect ${game.title}"
+          >
+            <div class="cartridge">
+              <div class="cartridge-ribs"><span></span><span></span></div>
+              <div class="cartridge-label">
+                ${renderArt(game)}
+                <div class="absolute inset-0 bg-gradient-to-b ${lightLabel ? 'from-white/55 via-transparent to-transparent' : 'from-black/62 via-black/15 to-transparent'}"></div>
+                <div class="absolute top-1.5 inset-x-1.5 text-center font-display font-bold text-[10px] sm:text-[11px] leading-[1.08] uppercase tracking-wide ${lightLabel ? 'text-ink' : 'text-white drop-shadow'}">
+                  ${game.title}
+                </div>
+              </div>
+            </div>
+            <div class="item-contact-shadow"></div>
+          </button>`;
+      }
+
+      // Physical 3D Game Box — crisp platform icons + short label (never truncates)
+      const platList = getEffectivePlatforms(game);
+      const platIconsHTML = platList.slice(0, 3).map((p) => getPlatformIcon(p)).join('');
+      const platText = platList.length === 1 ? platList[0] : `${platList.length} plat.`;
+      const bottomBadge = game.rating
+        ? `<div class="flex items-center justify-between gap-1">
+             <span class="inline-flex items-center gap-0.5 bg-black/55 text-white/90 px-1.5 py-0.5 rounded-full border border-white/12" title="${formatPlatformsText(platList)}">
+               ${platIconsHTML}
+             </span>
+             <span class="inline-flex items-center gap-0.5 bg-black/58 text-amber-300 font-mono text-[9px] font-semibold px-1.5 py-0.5 rounded-full border border-white/15">
+               ★ ${game.rating}
+             </span>
+           </div>`
+        : `<div class="flex flex-col items-center justify-center gap-0.5 bg-black/58 text-white/95 px-1.5 py-1 rounded-md border border-white/12 overflow-hidden" title="${formatPlatformsText(platList)}">
+             <span class="inline-flex items-center gap-1 opacity-95">${platIconsHTML}</span>
+             <span class="font-mono text-[8px] leading-none whitespace-nowrap">${platList.length === 1 ? platList[0] : `${platList.length} platforms`}</span>
+           </div>`;
+
+      return `
+        <button
+          type="button"
+          class="game-item-btn group"
+          data-game-id="${game.id}"
+          aria-label="Inspect ${game.title}"
+        >
+          <div class="game-box" style="--spine-color: ${game.spineColor || '#333'};">
+            <div class="game-box-face">
+              ${renderArt(game)}
+              <div class="absolute inset-0 bg-gradient-to-b from-black/52 via-transparent to-black/46"></div>
+              <div class="absolute top-2.5 inset-x-2.5 text-center font-display font-bold text-[12px] sm:text-[13.5px] leading-[1.08] text-white uppercase tracking-tight drop-shadow-[0_1px_4px_rgba(0,0,0,0.55)]">
+                ${game.title}
+              </div>
+              <div class="absolute bottom-2 inset-x-2 z-[3]">
+                ${bottomBadge}
+              </div>
+            </div>
+          </div>
+          <div class="item-contact-shadow"></div>
+        </button>`;
+    }
+
+    function renderShelves() {
+      const container = $('#shelves-container');
+      const emptyState = $('#empty-state');
+      let totalVisible = 0;
+      const htmlParts = [];
+
+      SHELVES.forEach((shelf) => {
+        const items = GAMES.filter((g) => g.shelf === shelf.id && matchesFilters(g));
+        if (items.length === 0) return;
+        totalVisible += items.length;
+
+        const isMobile = window.innerWidth < 640;
+        const perRow = isMobile ? 3 : (shelf.style === 'cartridge' ? 5 : 4);
+        const rows = [];
+        for (let i = 0; i < items.length; i += perRow) {
+          rows.push(items.slice(i, i + perRow));
+        }
+
+        const ledgesHTML = rows
+          .map((rowItems) => {
+            const cardsHTML = rowItems.map((g) => createGameCardHTML(g, shelf.style)).join('');
+            return `
+              <div class="shelf-stage">
+                <div class="shelf-items-row">
+                  ${cardsHTML}
+                </div>
+                <div class="shelf-ledge" aria-hidden="true">
+                  <div class="shelf-top"></div>
+                  <div class="shelf-front"></div>
+                  <div class="shelf-shadow"></div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        htmlParts.push(`
+          <section class="animate-shelf-in" aria-labelledby="shelf-title-${shelf.id}">
+            <div class="flex items-end justify-between gap-2 mb-3 px-1">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 min-w-0 flex-wrap">
+                  <h2 id="shelf-title-${shelf.id}" class="font-display text-[18.5px] sm:text-[21px] font-bold tracking-tight text-ink">
+                    ${shelf.title}
+                  </h2>
+                  <span class="shrink-0 font-mono text-[10px] font-medium text-ink-muted bg-cream-pill border border-cream-line px-2 py-0.5 rounded-full">
+                    ${items.length} ${shelf.badgeSuffix}
+                  </span>
+                </div>
+                ${shelf.subtitle ? `<p class="text-[11.5px] text-ink-subtle mt-0.5">${shelf.subtitle}</p>` : ''}
+              </div>
+              ${DATA.isSampleData ? `<span class="shrink-0 font-mono text-[9.5px] font-semibold text-amber-800 bg-amber-100 border border-amber-200 px-2 py-0.5 rounded-full">${DATA.sampleLabel || 'SAMPLE'}</span>` : ''}
+            </div>
+
+            <div class="space-y-8">
+              ${ledgesHTML}
+            </div>
+          </section>
+        `);
+      });
+
+      container.innerHTML = htmlParts.join('');
+      emptyState.classList.toggle('hidden', totalVisible > 0);
+
+      // Attach click listeners to every rendered game card
+      container.querySelectorAll('[data-game-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.gameId;
+          const found = GAMES.find((g) => g.id === id);
+          if (found) openModal(found);
+        });
+      });
+    }
+
+    // ============================================
+    // MODAL CONTROLLER
+    // ============================================
+    function renderModalFrame(game, index) {
+      state.activeFrame = index;
+      const stage = $('#modal-stage-media');
+      if (index === 0) {
+        stage.innerHTML = renderArt(game, 'stage');
+      } else {
+        const captions = [
+          'Trailer Preview',
+          'Environment & Lighting Capture',
+          'HUD & Core Gameplay Frame',
+        ];
+        stage.innerHTML = `
+          <div class="relative w-full h-full">
+            <div class="w-full h-full transition-transform duration-500 ${index === 1 ? 'scale-125 translate-x-2' : 'scale-[1.45] -translate-y-4'}">
+              ${renderArt(game)}
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15"></div>
+            <div class="absolute bottom-3 left-4 text-white">
+              <div class="font-mono text-[10px] uppercase tracking-wider opacity-80">Screenshot ${index}</div>
+              <div class="font-display font-bold text-sm sm:text-base">${captions[index] || 'Gameplay Frame'}</div>
+            </div>
+          </div>`;
+      }
+
+      $$('#modal-thumbs button').forEach((btn, idx) => {
+        btn.classList.toggle('ring-2', idx === index);
+        btn.classList.toggle('ring-terra', idx === index);
+        btn.classList.toggle('opacity-100', idx === index);
+        btn.classList.toggle('opacity-65', idx !== index);
+      });
+    }
+
+    function openModal(game) {
+      state.activeGame = game;
+      const shelfMeta = SHELVES.find((s) => s.id === game.shelf);
+
+      const matchedPlatforms = getEffectivePlatforms(game);
+      $('#modal-title').textContent = game.title;
+      $('#modal-subtitle').textContent = formatPlatformsText(matchedPlatforms);
+      $('#modal-engine-pill').textContent = game.engine || 'Indie Build';
+      $('#modal-shelf-badge').textContent = game.shelfLabel || (shelfMeta ? shelfMeta.title : 'Showcase');
+      $('#modal-build-meta').textContent = game.updated || 'Build info coming soon';
+
+      // Short / Full description with "Read more" toggle
+      const shortDesc = game.shortDescription || game.description || '';
+      const fullDesc = game.fullDescription || shortDesc;
+      const descEl = $('#modal-desc');
+      const readMoreBtn = $('#modal-readmore-btn');
+      let expanded = false;
+      descEl.textContent = shortDesc;
+      if (fullDesc && fullDesc.trim() !== shortDesc.trim()) {
+        readMoreBtn.textContent = 'Read more';
+        readMoreBtn.classList.remove('hidden');
+        readMoreBtn.onclick = () => {
+          expanded = !expanded;
+          descEl.textContent = expanded ? fullDesc : shortDesc;
+          readMoreBtn.textContent = expanded ? 'Show less' : 'Read more';
+        };
+      } else {
+        readMoreBtn.classList.add('hidden');
+        readMoreBtn.onclick = null;
+      }
+
+      const sampleBadgeEl = $('#modal-sample-badge');
+      if (DATA.isSampleData || game.isSample) {
+        sampleBadgeEl.textContent = DATA.sampleLabel || 'SAMPLE';
+        sampleBadgeEl.classList.remove('hidden');
+      } else {
+        sampleBadgeEl.classList.add('hidden');
+      }
+
+      const ratingEl = $('#modal-rating-badge');
+      if (game.rating) {
+        ratingEl.textContent = `★ ${game.rating}`;
+        ratingEl.classList.remove('hidden');
+      } else {
+        ratingEl.classList.add('hidden');
+      }
+
+      // Dynamic Store Buttons — ONLY render buttons with a live https:// link
+      const stores = game.stores || {};
+      const buttonsHTML = [];
+
+      if (hasLiveUrl(game.playUrl)) {
+        buttonsHTML.push(`
+          <a href="${game.playUrl}" target="_blank" rel="noopener noreferrer"
+             class="px-2.5 py-2 rounded-lg bg-white hover:bg-cream-soft border border-cream-line text-ink text-[11.5px] font-medium inline-flex items-center justify-center gap-1.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+            <span class="truncate">Play Now</span>
+          </a>`);
+      }
+
+      if (game.hasAndroid === true && hasLiveUrl(game.apkUrl)) {
+        buttonsHTML.push(`
+          <a href="${game.apkUrl}" target="_blank" rel="noopener noreferrer"
+             class="px-2.5 py-2 rounded-lg bg-white hover:bg-cream-soft border border-cream-line text-ink text-[11.5px] font-medium inline-flex items-center justify-center gap-1.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            <span class="truncate">Download APK</span>
+          </a>`);
+      }
+
+      STORE_META.forEach((store) => {
+        const url = stores[store.key];
+        if (!hasLiveUrl(url)) return;
+        buttonsHTML.push(`
+          <a href="${url}" target="_blank" rel="noopener noreferrer"
+             class="px-2.5 py-2 rounded-lg bg-white hover:bg-cream-soft border border-cream-line text-ink text-[11.5px] font-medium inline-flex items-center justify-center gap-1.5 min-w-0">
+            ${store.icon}
+            <span class="truncate">${store.label}</span>
+          </a>`);
+      });
+
+      const gridEl = $('#modal-stores-grid');
+      const comingSoonBox = $('#modal-coming-soon-box');
+      const storesSampleNote = $('#modal-stores-sample-note');
+
+      if (buttonsHTML.length > 0) {
+        gridEl.innerHTML = buttonsHTML.join('');
+        gridEl.classList.remove('hidden');
+        comingSoonBox.classList.add('hidden');
+        comingSoonBox.classList.remove('flex');
+        storesSampleNote.classList.toggle('hidden', !game.storesIsSample);
+      } else {
+        gridEl.innerHTML = '';
+        gridEl.classList.add('hidden');
+        comingSoonBox.classList.remove('hidden');
+        comingSoonBox.classList.add('flex');
+        storesSampleNote.classList.add('hidden');
+      }
+
+      $('#modal-tags').innerHTML = (game.tags || [])
+        .map(
+          (t) =>
+            `<span class="text-[11.5px] font-medium text-ink-muted bg-cream border border-cream-line px-2.5 py-1 rounded-full">${t}</span>`
+        )
+        .join('');
+
+      // 3 interactive thumbnail frames
+      const thumbLabels = ['Trailer', 'Shot 1', 'Shot 2'];
+      $('#modal-thumbs').innerHTML = thumbLabels
+        .map(
+          (label, idx) => `
+          <button
+            type="button"
+            data-frame="${idx}"
+            class="relative shrink-0 w-24 h-14 rounded-xl overflow-hidden border border-cream-line transition opacity-65 hover:opacity-100 focus:outline-none"
+          >
+            <div class="w-full h-full ${idx === 1 ? 'scale-125' : idx === 2 ? 'scale-150' : ''}">
+              ${renderArt(game)}
+            </div>
+            <span class="absolute bottom-1 left-1 right-1 text-[9px] font-mono text-white bg-black/55 rounded px-1 py-0.5 text-center truncate">
+              ${label}
+            </span>
+          </button>`
+        )
+        .join('');
+
+      $$('#modal-thumbs button').forEach((btn) => {
+        btn.addEventListener('click', () => renderModalFrame(game, Number(btn.dataset.frame)));
+      });
+
+      renderModalFrame(game, 0);
+      const stageMedia = $('#modal-stage-media');
+      stageMedia.onclick = () => {
+        if (state.activeFrame === 0) {
+          if (hasLiveUrl(game.trailerUrl)) {
+            window.open(game.trailerUrl, '_blank', 'noopener,noreferrer');
+          } else {
+            showToast('Trailer coming soon.');
+          }
+        }
+      };
+
+      const modal = $('#game-modal');
+      modal.classList.remove('hidden');
+      modal.scrollTop = 0;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = $('#game-modal');
+      modal.classList.remove('open');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // ============================================
+    // TOAST HELPER
+    // ============================================
+    let toastTimer = null;
+    function showToast(message) {
+      const el = $('#toast');
+      $('#toast-text').textContent = message;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    // ============================================
+    // INIT & EVENT LISTENERS
+    // ============================================
+    function renderContactInfo() {
+      const c = DATA.contact || {};
+      const emailText = $('#contact-email-text');
+      const emailCard = $('#contact-email-card');
+      if (c.email && c.email.includes('@')) {
+        emailText.innerHTML = `<a href="mailto:${c.email}" class="hover:text-terra">${c.email}</a>`;
+        emailCard.classList.remove('hidden');
+      } else {
+        emailText.textContent = c.emailPlaceholder || 'Email coming soon';
+        emailCard.classList.remove('hidden');
+      }
+
+      // Show ONLY social links that have a real http(s) URL
+      const liveSocials = (Array.isArray(c.socials) ? c.socials : []).filter((s) => hasLiveUrl(s.url));
+      const sectionEl = $('#contact-socials-section');
+      const listEl = $('#contact-socials-list');
+      if (liveSocials.length > 0) {
+        listEl.innerHTML = liveSocials
+          .map(
+            (s) => `
+              <a href="${s.url}" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-cream hover:bg-cream-pill border border-cream-line/80 min-w-0">
+                <span class="font-semibold text-[13px] text-ink truncate">${s.label}</span>
+                <span class="shrink-0 font-mono text-[10px] text-terra">Open →</span>
+              </a>`
+          )
+          .join('');
+        sectionEl.classList.remove('hidden');
+      } else {
+        listEl.innerHTML = '';
+        sectionEl.classList.add('hidden');
+      }
+    }
+
+    function bindSocialTriggers() {
+      $$('.social-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.socialId;
+          const social = (DATA.contact?.socials || []).find((s) => s.id === id);
+          if (social && hasLiveUrl(social.url)) {
+            window.open(social.url, '_blank', 'noopener,noreferrer');
+          } else {
+            showToast(`${social ? social.label : 'Link'} — coming soon.`);
+          }
+        });
+      });
+    }
+
+    function init() {
+      // Studio initials badge
+      const initialsEl = $('#studio-initials-badge');
+      if (initialsEl && DATA.studio?.initials) initialsEl.textContent = DATA.studio.initials;
+
+      // Latest Build thumbnail art
+      if (LATEST_BUILD) {
+        $('#latest-build-art').innerHTML = renderArt(LATEST_BUILD);
+      }
+
+      // Render Contact info & social link placeholders
+      renderContactInfo();
+      bindSocialTriggers();
+
+      // Navigation bindings
+      $$('.nav-trigger').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = btn.dataset.nav;
+          if (target) setView(target);
+        });
+      });
+
+      // Live search
+      const searchInput = $('#search-input');
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        if (state.view !== 'games' && state.search.trim().length > 0) {
+          setView('games');
+        }
+        renderShelves();
+      });
+
+      // Clear search
+      $('#reset-filters-btn').addEventListener('click', () => {
+        state.search = '';
+        searchInput.value = '';
+        renderShelves();
+      });
+
+      // Latest Build triggers
+      $('#latest-build-thumb').addEventListener('click', () => openModal(LATEST_BUILD));
+      $('#latest-build-btn').addEventListener('click', () => openModal(LATEST_BUILD));
+      $('#mobile-latest-btn').addEventListener('click', () => openModal(LATEST_BUILD));
+
+      // Modal close & actions
+      $('#modal-close-btn').addEventListener('click', closeModal);
+      $('#modal-backdrop').addEventListener('click', closeModal);
+      $('#modal-scroll-wrap').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-scroll-wrap') closeModal();
+      });
+
+
+
+      // Contact form (Web3Forms + honeypot + success/error feedback)
+      $('#contact-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const statusEl = $('#contact-status');
+        const submitBtn = $('#contact-submit-btn');
+
+        // Honeypot check: ignore silently if bot filled hidden field
+        if (form.botcheck && form.botcheck.checked) return;
+
+        const setStatus = (text, isError) => {
+          statusEl.textContent = text;
+          statusEl.className = isError
+            ? 'px-3.5 py-2.5 rounded-xl border border-red-200 bg-red-50 text-red-800 text-[13px]'
+            : 'px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 text-[13px]';
+        };
+
+        const originalLabel = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+        statusEl.classList.add('hidden');
+
+        try {
+          const formData = new FormData(form);
+          const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: formData,
+          });
+          const result = await res.json().catch(() => ({}));
+          if (res.ok && result.success) {
+            setStatus('Message sent successfully. Thank you!', false);
+            form.reset();
+          } else {
+            setStatus(result.message || 'Could not send message. Please check your Web3Forms access key.', true);
+          }
+        } catch (err) {
+          setStatus('Network error. Could not send message right now.', true);
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        }
+      });
+
+      // Keyboard shortcuts (⌘K / Ctrl+K for search, Escape to close modal)
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        } else if (e.key === 'Escape') {
+          if ($('#game-modal').classList.contains('open')) {
+            closeModal();
+          } else if (document.activeElement === searchInput) {
+            searchInput.blur();
+          }
+        }
+      });
+
+      // Re-chunk shelves smoothly when crossing mobile/desktop breakpoint
+      let lastIsMobile = window.innerWidth < 640;
+      window.addEventListener('resize', () => {
+        const nowMobile = window.innerWidth < 640;
+        if (nowMobile !== lastIsMobile) {
+          lastIsMobile = nowMobile;
+          renderShelves();
+        }
+      });
+
+      // Initial render
+      setView('games');
+      renderShelves();
+    }
+
+    init();
+  </script>
+</body>
+</html>
